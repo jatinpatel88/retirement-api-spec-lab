@@ -1,0 +1,2482 @@
+{
+  "info": {
+    "_postman_id": "d1be828d-5123-497a-8493-5fdf614e52bb",
+    "name": "Participant Beneficiary Management API",
+    "description": "RESTful API contract for viewing and updating primary and contingent beneficiary designations for defined contribution retirement plans. Enforces 100% allocation validation per tier, spousal consent rules, and immutable audit logging for compliance traceability.\n\nContact Support:  \nName: Digital Delivery Engineering Team  \nEmail: [api-support@example.com](https://mailto:api-support@example.com)",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "61061067",
+    "_collection_link": "https://go.postman.co/collection/61061067-d1be828d-5123-497a-8493-5fdf614e52bb?source=collection_link"
+  },
+  "item": [
+    {
+      "name": "participants",
+      "item": [
+        {
+          "name": "{participantId}",
+          "item": [
+            {
+              "name": "beneficiaries",
+              "item": [
+                {
+                  "name": "Retrieve participant beneficiaries",
+                  "request": {
+                    "method": "GET",
+                    "header": [
+                      {
+                        "description": "Optional UUID passed for end-to-end request tracing and audit logs",
+                        "key": "X-Correlation-Id",
+                        "value": "9f8e7d6c-5b4a-3210-9876-543210fedcba"
+                      },
+                      {
+                        "key": "Accept",
+                        "value": "application/json"
+                      }
+                    ],
+                    "url": {
+                      "raw": "{{baseUrl}}/participants/:participantId/beneficiaries",
+                      "host": [
+                        "{{baseUrl}}"
+                      ],
+                      "path": [
+                        "participants",
+                        ":participantId",
+                        "beneficiaries"
+                      ],
+                      "variable": [
+                        {
+                          "key": "participantId",
+                          "value": "PT-10045892",
+                          "description": "Unique identifier for the retirement plan participant"
+                        }
+                      ]
+                    },
+                    "description": "Returns all active primary and contingent beneficiary designations for the specified participant."
+                  },
+                  "response": [
+                    {
+                      "name": "Beneficiaries retrieved successfully",
+                      "originalRequest": {
+                        "method": "GET",
+                        "header": [
+                          {
+                            "description": "Optional UUID passed for end-to-end request tracing and audit logs",
+                            "key": "X-Correlation-Id",
+                            "value": "9f8e7d6c-5b4a-3210-9876-543210fedcba"
+                          },
+                          {
+                            "key": "Accept",
+                            "value": "application/json"
+                          },
+                          {
+                            "description": "Added as a part of security scheme: bearer",
+                            "key": "Authorization",
+                            "value": "Bearer <token>"
+                          }
+                        ],
+                        "url": {
+                          "raw": "{{baseUrl}}/participants/:participantId/beneficiaries",
+                          "host": [
+                            "{{baseUrl}}"
+                          ],
+                          "path": [
+                            "participants",
+                            ":participantId",
+                            "beneficiaries"
+                          ],
+                          "variable": [
+                            {
+                              "key": "participantId",
+                              "value": "PT-10045892",
+                              "description": "Unique identifier for the retirement plan participant"
+                            }
+                          ]
+                        }
+                      },
+                      "status": "OK",
+                      "code": 200,
+                      "_postman_previewlanguage": "json",
+                      "header": [
+                        {
+                          "key": "Content-Type",
+                          "value": "application/json"
+                        }
+                      ],
+                      "cookie": [],
+                      "body": "{\n  \"participantId\": \"PT-10045892\",\n  \"lastUpdatedAt\": \"2026-12-24T14:25:00Z\",\n  \"beneficiaries\": [\n    {\n      \"beneficiaryId\": \"550e8400-e29b-41d4-a716-446655440000\",\n      \"type\": \"PRIMARY\",\n      \"firstName\": \"Anita\",\n      \"lastName\": \"Patel\",\n      \"relationship\": \"SPOUSE\",\n      \"dateOfBirth\": \"1990-05-14\",\n      \"allocationPercentage\": 100,\n      \"ssnLast4\": \"4821\"\n    },\n    {\n      \"beneficiaryId\": \"770e8400-e29b-41d4-a716-446655440111\",\n      \"type\": \"CONTINGENT\",\n      \"firstName\": \"Maya\",\n      \"lastName\": \"Patel\",\n      \"relationship\": \"CHILD\",\n      \"dateOfBirth\": \"2021-11-25\",\n      \"allocationPercentage\": 100,\n      \"ssnLast4\": null\n    }\n  ]\n}"
+                    },
+                    {
+                      "name": "Missing, expired, or invalid JWT access token",
+                      "originalRequest": {
+                        "method": "GET",
+                        "header": [
+                          {
+                            "description": "Optional UUID passed for end-to-end request tracing and audit logs",
+                            "key": "X-Correlation-Id",
+                            "value": "9f8e7d6c-5b4a-3210-9876-543210fedcba"
+                          },
+                          {
+                            "key": "Accept",
+                            "value": "application/json"
+                          },
+                          {
+                            "description": "Added as a part of security scheme: bearer",
+                            "key": "Authorization",
+                            "value": "Bearer <token>"
+                          }
+                        ],
+                        "url": {
+                          "raw": "{{baseUrl}}/participants/:participantId/beneficiaries",
+                          "host": [
+                            "{{baseUrl}}"
+                          ],
+                          "path": [
+                            "participants",
+                            ":participantId",
+                            "beneficiaries"
+                          ],
+                          "variable": [
+                            {
+                              "key": "participantId",
+                              "value": "PT-10045892",
+                              "description": "Unique identifier for the retirement plan participant"
+                            }
+                          ]
+                        }
+                      },
+                      "status": "Unauthorized",
+                      "code": 401,
+                      "_postman_previewlanguage": "json",
+                      "header": [
+                        {
+                          "key": "Content-Type",
+                          "value": "application/json"
+                        }
+                      ],
+                      "cookie": [],
+                      "body": "{\n  \"errorCode\": \"UNAUTHORIZED\",\n  \"message\": \"Authentication token is missing or expired.\",\n  \"correlationId\": \"9f8e7d6c-5b4a-3210-9876-543210fedcba\",\n  \"timestamp\": \"2026-12-24T14:30:00Z\"\n}"
+                    },
+                    {
+                      "name": "Authenticated user is not authorized to access this participant's record",
+                      "originalRequest": {
+                        "method": "GET",
+                        "header": [
+                          {
+                            "description": "Optional UUID passed for end-to-end request tracing and audit logs",
+                            "key": "X-Correlation-Id",
+                            "value": "9f8e7d6c-5b4a-3210-9876-543210fedcba"
+                          },
+                          {
+                            "key": "Accept",
+                            "value": "application/json"
+                          },
+                          {
+                            "description": "Added as a part of security scheme: bearer",
+                            "key": "Authorization",
+                            "value": "Bearer <token>"
+                          }
+                        ],
+                        "url": {
+                          "raw": "{{baseUrl}}/participants/:participantId/beneficiaries",
+                          "host": [
+                            "{{baseUrl}}"
+                          ],
+                          "path": [
+                            "participants",
+                            ":participantId",
+                            "beneficiaries"
+                          ],
+                          "variable": [
+                            {
+                              "key": "participantId",
+                              "value": "PT-10045892",
+                              "description": "Unique identifier for the retirement plan participant"
+                            }
+                          ]
+                        }
+                      },
+                      "status": "Forbidden",
+                      "code": 403,
+                      "_postman_previewlanguage": "json",
+                      "header": [
+                        {
+                          "key": "Content-Type",
+                          "value": "application/json"
+                        }
+                      ],
+                      "cookie": [],
+                      "body": "{\n  \"errorCode\": \"FORBIDDEN\",\n  \"message\": \"You do not have permission to view or modify this participant account.\",\n  \"correlationId\": \"9f8e7d6c-5b4a-3210-9876-543210fedcba\",\n  \"timestamp\": \"2026-12-24T14:30:00Z\"\n}"
+                    },
+                    {
+                      "name": "Participant ID not found",
+                      "originalRequest": {
+                        "method": "GET",
+                        "header": [
+                          {
+                            "description": "Optional UUID passed for end-to-end request tracing and audit logs",
+                            "key": "X-Correlation-Id",
+                            "value": "9f8e7d6c-5b4a-3210-9876-543210fedcba"
+                          },
+                          {
+                            "key": "Accept",
+                            "value": "application/json"
+                          },
+                          {
+                            "description": "Added as a part of security scheme: bearer",
+                            "key": "Authorization",
+                            "value": "Bearer <token>"
+                          }
+                        ],
+                        "url": {
+                          "raw": "{{baseUrl}}/participants/:participantId/beneficiaries",
+                          "host": [
+                            "{{baseUrl}}"
+                          ],
+                          "path": [
+                            "participants",
+                            ":participantId",
+                            "beneficiaries"
+                          ],
+                          "variable": [
+                            {
+                              "key": "participantId",
+                              "value": "PT-10045892",
+                              "description": "Unique identifier for the retirement plan participant"
+                            }
+                          ]
+                        }
+                      },
+                      "status": "Not Found",
+                      "code": 404,
+                      "_postman_previewlanguage": "json",
+                      "header": [
+                        {
+                          "key": "Content-Type",
+                          "value": "application/json"
+                        }
+                      ],
+                      "cookie": [],
+                      "body": "{\n  \"errorCode\": \"PARTICIPANT_NOT_FOUND\",\n  \"message\": \"No active participant found with the provided ID.\",\n  \"correlationId\": \"9f8e7d6c-5b4a-3210-9876-543210fedcba\",\n  \"timestamp\": \"2026-12-24T14:30:00Z\"\n}"
+                    },
+                    {
+                      "name": "Unexpected server error",
+                      "originalRequest": {
+                        "method": "GET",
+                        "header": [
+                          {
+                            "description": "Optional UUID passed for end-to-end request tracing and audit logs",
+                            "key": "X-Correlation-Id",
+                            "value": "9f8e7d6c-5b4a-3210-9876-543210fedcba"
+                          },
+                          {
+                            "key": "Accept",
+                            "value": "application/json"
+                          },
+                          {
+                            "description": "Added as a part of security scheme: bearer",
+                            "key": "Authorization",
+                            "value": "Bearer <token>"
+                          }
+                        ],
+                        "url": {
+                          "raw": "{{baseUrl}}/participants/:participantId/beneficiaries",
+                          "host": [
+                            "{{baseUrl}}"
+                          ],
+                          "path": [
+                            "participants",
+                            ":participantId",
+                            "beneficiaries"
+                          ],
+                          "variable": [
+                            {
+                              "key": "participantId",
+                              "value": "PT-10045892",
+                              "description": "Unique identifier for the retirement plan participant"
+                            }
+                          ]
+                        }
+                      },
+                      "status": "Internal Server Error",
+                      "code": 500,
+                      "_postman_previewlanguage": "json",
+                      "header": [
+                        {
+                          "key": "Content-Type",
+                          "value": "application/json"
+                        }
+                      ],
+                      "cookie": [],
+                      "body": "{\n  \"errorCode\": \"INTERNAL_ERROR\",\n  \"message\": \"An unexpected error occurred. Please try again later.\",\n  \"correlationId\": \"9f8e7d6c-5b4a-3210-9876-543210fedcba\",\n  \"timestamp\": \"2026-12-24T14:30:00Z\"\n}"
+                    }
+                  ]
+                },
+                {
+                  "name": "GET Beneficiaries — Happy Path (200 OK)",
+                  "event": [
+                    {
+                      "listen": "test",
+                      "script": {
+                        "type": "text/javascript",
+                        "exec": [
+                          "pm.test(\"Status code is 200 OK\", function () {",
+                          "    pm.response.to.have.status(200);",
+                          "});",
+                          "",
+                          "pm.test(\"Response contains participantId and beneficiaries array\", function () {",
+                          "    const json = pm.response.json();",
+                          "    pm.expect(json).to.have.property(\"participantId\");",
+                          "    pm.expect(json.beneficiaries).to.be.an(\"array\").and.not.be.empty;",
+                          "});"
+                        ]
+                      }
+                    }
+                  ],
+                  "request": {
+                    "method": "GET",
+                    "header": [
+                      {
+                        "key": "X-Correlation-Id",
+                        "value": "9f8e7d6c-5b4a-3210-9876-543210fedcba",
+                        "description": "Optional UUID passed for end-to-end request tracing and audit logs"
+                      },
+                      {
+                        "key": "Accept",
+                        "value": "application/json"
+                      }
+                    ],
+                    "url": {
+                      "raw": "{{baseUrl}}/participants/:participantId/beneficiaries",
+                      "host": [
+                        "{{baseUrl}}"
+                      ],
+                      "path": [
+                        "participants",
+                        ":participantId",
+                        "beneficiaries"
+                      ],
+                      "variable": [
+                        {
+                          "key": "participantId",
+                          "value": "PT-10045892",
+                          "description": "Unique identifier for the retirement plan participant"
+                        }
+                      ]
+                    },
+                    "description": "Returns all active primary and contingent beneficiary designations for the specified participant."
+                  },
+                  "response": [
+                    {
+                      "name": "Beneficiaries retrieved successfully",
+                      "originalRequest": {
+                        "method": "GET",
+                        "header": [
+                          {
+                            "description": "Optional UUID passed for end-to-end request tracing and audit logs",
+                            "key": "X-Correlation-Id",
+                            "value": "9f8e7d6c-5b4a-3210-9876-543210fedcba"
+                          },
+                          {
+                            "key": "Accept",
+                            "value": "application/json"
+                          },
+                          {
+                            "description": "Added as a part of security scheme: bearer",
+                            "key": "Authorization",
+                            "value": "Bearer <token>"
+                          }
+                        ],
+                        "url": {
+                          "raw": "{{baseUrl}}/participants/:participantId/beneficiaries",
+                          "host": [
+                            "{{baseUrl}}"
+                          ],
+                          "path": [
+                            "participants",
+                            ":participantId",
+                            "beneficiaries"
+                          ],
+                          "variable": [
+                            {
+                              "key": "participantId",
+                              "value": "PT-10045892",
+                              "description": "Unique identifier for the retirement plan participant"
+                            }
+                          ]
+                        }
+                      },
+                      "status": "OK",
+                      "code": 200,
+                      "_postman_previewlanguage": "json",
+                      "header": [
+                        {
+                          "key": "Content-Type",
+                          "value": "application/json"
+                        }
+                      ],
+                      "cookie": [],
+                      "body": "{\n  \"participantId\": \"PT-10045892\",\n  \"lastUpdatedAt\": \"2026-12-24T14:25:00Z\",\n  \"beneficiaries\": [\n    {\n      \"beneficiaryId\": \"550e8400-e29b-41d4-a716-446655440000\",\n      \"type\": \"PRIMARY\",\n      \"firstName\": \"Anita\",\n      \"lastName\": \"Patel\",\n      \"relationship\": \"SPOUSE\",\n      \"dateOfBirth\": \"1990-05-14\",\n      \"allocationPercentage\": 100,\n      \"ssnLast4\": \"4821\"\n    },\n    {\n      \"beneficiaryId\": \"770e8400-e29b-41d4-a716-446655440111\",\n      \"type\": \"CONTINGENT\",\n      \"firstName\": \"Maya\",\n      \"lastName\": \"Patel\",\n      \"relationship\": \"CHILD\",\n      \"dateOfBirth\": \"2021-11-25\",\n      \"allocationPercentage\": 100,\n      \"ssnLast4\": null\n    }\n  ]\n}"
+                    },
+                    {
+                      "name": "Missing, expired, or invalid JWT access token",
+                      "originalRequest": {
+                        "method": "GET",
+                        "header": [
+                          {
+                            "description": "Optional UUID passed for end-to-end request tracing and audit logs",
+                            "key": "X-Correlation-Id",
+                            "value": "9f8e7d6c-5b4a-3210-9876-543210fedcba"
+                          },
+                          {
+                            "key": "Accept",
+                            "value": "application/json"
+                          },
+                          {
+                            "description": "Added as a part of security scheme: bearer",
+                            "key": "Authorization",
+                            "value": "Bearer <token>"
+                          }
+                        ],
+                        "url": {
+                          "raw": "{{baseUrl}}/participants/:participantId/beneficiaries",
+                          "host": [
+                            "{{baseUrl}}"
+                          ],
+                          "path": [
+                            "participants",
+                            ":participantId",
+                            "beneficiaries"
+                          ],
+                          "variable": [
+                            {
+                              "key": "participantId",
+                              "value": "PT-10045892",
+                              "description": "Unique identifier for the retirement plan participant"
+                            }
+                          ]
+                        }
+                      },
+                      "status": "Unauthorized",
+                      "code": 401,
+                      "_postman_previewlanguage": "json",
+                      "header": [
+                        {
+                          "key": "Content-Type",
+                          "value": "application/json"
+                        }
+                      ],
+                      "cookie": [],
+                      "body": "{\n  \"errorCode\": \"UNAUTHORIZED\",\n  \"message\": \"Authentication token is missing or expired.\",\n  \"correlationId\": \"9f8e7d6c-5b4a-3210-9876-543210fedcba\",\n  \"timestamp\": \"2026-12-24T14:30:00Z\"\n}"
+                    },
+                    {
+                      "name": "Authenticated user is not authorized to access this participant's record",
+                      "originalRequest": {
+                        "method": "GET",
+                        "header": [
+                          {
+                            "description": "Optional UUID passed for end-to-end request tracing and audit logs",
+                            "key": "X-Correlation-Id",
+                            "value": "9f8e7d6c-5b4a-3210-9876-543210fedcba"
+                          },
+                          {
+                            "key": "Accept",
+                            "value": "application/json"
+                          },
+                          {
+                            "description": "Added as a part of security scheme: bearer",
+                            "key": "Authorization",
+                            "value": "Bearer <token>"
+                          }
+                        ],
+                        "url": {
+                          "raw": "{{baseUrl}}/participants/:participantId/beneficiaries",
+                          "host": [
+                            "{{baseUrl}}"
+                          ],
+                          "path": [
+                            "participants",
+                            ":participantId",
+                            "beneficiaries"
+                          ],
+                          "variable": [
+                            {
+                              "key": "participantId",
+                              "value": "PT-10045892",
+                              "description": "Unique identifier for the retirement plan participant"
+                            }
+                          ]
+                        }
+                      },
+                      "status": "Forbidden",
+                      "code": 403,
+                      "_postman_previewlanguage": "json",
+                      "header": [
+                        {
+                          "key": "Content-Type",
+                          "value": "application/json"
+                        }
+                      ],
+                      "cookie": [],
+                      "body": "{\n  \"errorCode\": \"FORBIDDEN\",\n  \"message\": \"You do not have permission to view or modify this participant account.\",\n  \"correlationId\": \"9f8e7d6c-5b4a-3210-9876-543210fedcba\",\n  \"timestamp\": \"2026-12-24T14:30:00Z\"\n}"
+                    },
+                    {
+                      "name": "Participant ID not found",
+                      "originalRequest": {
+                        "method": "GET",
+                        "header": [
+                          {
+                            "description": "Optional UUID passed for end-to-end request tracing and audit logs",
+                            "key": "X-Correlation-Id",
+                            "value": "9f8e7d6c-5b4a-3210-9876-543210fedcba"
+                          },
+                          {
+                            "key": "Accept",
+                            "value": "application/json"
+                          },
+                          {
+                            "description": "Added as a part of security scheme: bearer",
+                            "key": "Authorization",
+                            "value": "Bearer <token>"
+                          }
+                        ],
+                        "url": {
+                          "raw": "{{baseUrl}}/participants/:participantId/beneficiaries",
+                          "host": [
+                            "{{baseUrl}}"
+                          ],
+                          "path": [
+                            "participants",
+                            ":participantId",
+                            "beneficiaries"
+                          ],
+                          "variable": [
+                            {
+                              "key": "participantId",
+                              "value": "PT-10045892",
+                              "description": "Unique identifier for the retirement plan participant"
+                            }
+                          ]
+                        }
+                      },
+                      "status": "Not Found",
+                      "code": 404,
+                      "_postman_previewlanguage": "json",
+                      "header": [
+                        {
+                          "key": "Content-Type",
+                          "value": "application/json"
+                        }
+                      ],
+                      "cookie": [],
+                      "body": "{\n  \"errorCode\": \"PARTICIPANT_NOT_FOUND\",\n  \"message\": \"No active participant found with the provided ID.\",\n  \"correlationId\": \"9f8e7d6c-5b4a-3210-9876-543210fedcba\",\n  \"timestamp\": \"2026-12-24T14:30:00Z\"\n}"
+                    },
+                    {
+                      "name": "Unexpected server error",
+                      "originalRequest": {
+                        "method": "GET",
+                        "header": [
+                          {
+                            "description": "Optional UUID passed for end-to-end request tracing and audit logs",
+                            "key": "X-Correlation-Id",
+                            "value": "9f8e7d6c-5b4a-3210-9876-543210fedcba"
+                          },
+                          {
+                            "key": "Accept",
+                            "value": "application/json"
+                          },
+                          {
+                            "description": "Added as a part of security scheme: bearer",
+                            "key": "Authorization",
+                            "value": "Bearer <token>"
+                          }
+                        ],
+                        "url": {
+                          "raw": "{{baseUrl}}/participants/:participantId/beneficiaries",
+                          "host": [
+                            "{{baseUrl}}"
+                          ],
+                          "path": [
+                            "participants",
+                            ":participantId",
+                            "beneficiaries"
+                          ],
+                          "variable": [
+                            {
+                              "key": "participantId",
+                              "value": "PT-10045892",
+                              "description": "Unique identifier for the retirement plan participant"
+                            }
+                          ]
+                        }
+                      },
+                      "status": "Internal Server Error",
+                      "code": 500,
+                      "_postman_previewlanguage": "json",
+                      "header": [
+                        {
+                          "key": "Content-Type",
+                          "value": "application/json"
+                        }
+                      ],
+                      "cookie": [],
+                      "body": "{\n  \"errorCode\": \"INTERNAL_ERROR\",\n  \"message\": \"An unexpected error occurred. Please try again later.\",\n  \"correlationId\": \"9f8e7d6c-5b4a-3210-9876-543210fedcba\",\n  \"timestamp\": \"2026-12-24T14:30:00Z\"\n}"
+                    }
+                  ]
+                },
+                {
+                  "name": "Replace participant beneficiaries",
+                  "request": {
+                    "method": "PUT",
+                    "header": [
+                      {
+                        "description": "Optional UUID passed for end-to-end request tracing and audit logs",
+                        "key": "X-Correlation-Id",
+                        "value": "9f8e7d6c-5b4a-3210-9876-543210fedcba"
+                      },
+                      {
+                        "key": "Content-Type",
+                        "value": "application/json"
+                      },
+                      {
+                        "key": "Accept",
+                        "value": "application/json"
+                      }
+                    ],
+                    "body": {
+                      "mode": "raw",
+                      "raw": "{\n  \"spousalConsentSigned\": false,\n  \"beneficiaries\": [\n    {\n      \"type\": \"PRIMARY\",\n      \"firstName\": \"Anita\",\n      \"lastName\": \"Patel\",\n      \"relationship\": \"SPOUSE\",\n      \"dateOfBirth\": \"1990-05-14\",\n      \"allocationPercentage\": 100,\n      \"ssnLast4\": \"4821\"\n    }\n  ]\n}",
+                      "options": {
+                        "raw": {
+                          "headerFamily": "json",
+                          "language": "json"
+                        }
+                      }
+                    },
+                    "url": {
+                      "raw": "{{baseUrl}}/participants/:participantId/beneficiaries",
+                      "host": [
+                        "{{baseUrl}}"
+                      ],
+                      "path": [
+                        "participants",
+                        ":participantId",
+                        "beneficiaries"
+                      ],
+                      "variable": [
+                        {
+                          "key": "participantId",
+                          "value": "PT-10045892",
+                          "description": "Unique identifier for the retirement plan participant"
+                        }
+                      ]
+                    },
+                    "description": "Replaces the participant's active beneficiary list. All primary beneficiary percentages must total exactly 100. If any contingent beneficiaries are provided, their percentages must also total 100.\n"
+                  },
+                  "response": [
+                    {
+                      "name": "Beneficiaries updated successfully",
+                      "originalRequest": {
+                        "method": "PUT",
+                        "header": [
+                          {
+                            "description": "Optional UUID passed for end-to-end request tracing and audit logs",
+                            "key": "X-Correlation-Id",
+                            "value": "9f8e7d6c-5b4a-3210-9876-543210fedcba"
+                          },
+                          {
+                            "key": "Content-Type",
+                            "value": "application/json"
+                          },
+                          {
+                            "key": "Accept",
+                            "value": "application/json"
+                          },
+                          {
+                            "description": "Added as a part of security scheme: bearer",
+                            "key": "Authorization",
+                            "value": "Bearer <token>"
+                          }
+                        ],
+                        "body": {
+                          "mode": "raw",
+                          "raw": "{\n  \"spousalConsentSigned\": false,\n  \"beneficiaries\": [\n    {\n      \"type\": \"PRIMARY\",\n      \"firstName\": \"Anita\",\n      \"lastName\": \"Patel\",\n      \"relationship\": \"SPOUSE\",\n      \"dateOfBirth\": \"1990-05-14\",\n      \"allocationPercentage\": 100,\n      \"ssnLast4\": \"4821\"\n    }\n  ]\n}",
+                          "options": {
+                            "raw": {
+                              "headerFamily": "json",
+                              "language": "json"
+                            }
+                          }
+                        },
+                        "url": {
+                          "raw": "{{baseUrl}}/participants/:participantId/beneficiaries",
+                          "host": [
+                            "{{baseUrl}}"
+                          ],
+                          "path": [
+                            "participants",
+                            ":participantId",
+                            "beneficiaries"
+                          ],
+                          "variable": [
+                            {
+                              "key": "participantId",
+                              "value": "PT-10045892",
+                              "description": "Unique identifier for the retirement plan participant"
+                            }
+                          ]
+                        }
+                      },
+                      "status": "OK",
+                      "code": 200,
+                      "_postman_previewlanguage": "json",
+                      "header": [
+                        {
+                          "key": "Content-Type",
+                          "value": "application/json"
+                        }
+                      ],
+                      "cookie": [],
+                      "body": "{\n  \"participantId\": \"PT-10045892\",\n  \"lastUpdatedAt\": \"2026-12-24T14:25:00Z\",\n  \"beneficiaries\": [\n    {\n      \"type\": \"CONTINGENT\",\n      \"firstName\": \"Anita\",\n      \"lastName\": \"Patel\",\n      \"relationship\": \"PARENT\",\n      \"dateOfBirth\": \"1990-05-14\",\n      \"allocationPercentage\": 100,\n      \"beneficiaryId\": \"550e8400-e29b-41d4-a716-446655440000\",\n      \"ssnLast4\": \"4821\"\n    },\n    {\n      \"type\": \"PRIMARY\",\n      \"firstName\": \"Anita\",\n      \"lastName\": \"Patel\",\n      \"relationship\": \"OTHER\",\n      \"dateOfBirth\": \"1990-05-14\",\n      \"allocationPercentage\": 100,\n      \"beneficiaryId\": \"550e8400-e29b-41d4-a716-446655440000\",\n      \"ssnLast4\": \"4821\"\n    }\n  ]\n}"
+                    },
+                    {
+                      "name": "Validation error (e.g., allocation sum != 100, missing spousal consent, invalid field format)",
+                      "originalRequest": {
+                        "method": "PUT",
+                        "header": [
+                          {
+                            "description": "Optional UUID passed for end-to-end request tracing and audit logs",
+                            "key": "X-Correlation-Id",
+                            "value": "9f8e7d6c-5b4a-3210-9876-543210fedcba"
+                          },
+                          {
+                            "key": "Content-Type",
+                            "value": "application/json"
+                          },
+                          {
+                            "key": "Accept",
+                            "value": "application/json"
+                          },
+                          {
+                            "description": "Added as a part of security scheme: bearer",
+                            "key": "Authorization",
+                            "value": "Bearer <token>"
+                          }
+                        ],
+                        "body": {
+                          "mode": "raw",
+                          "raw": "{\n  \"spousalConsentSigned\": false,\n  \"beneficiaries\": [\n    {\n      \"type\": \"PRIMARY\",\n      \"firstName\": \"Anita\",\n      \"lastName\": \"Patel\",\n      \"relationship\": \"SPOUSE\",\n      \"dateOfBirth\": \"1990-05-14\",\n      \"allocationPercentage\": 100,\n      \"ssnLast4\": \"4821\"\n    }\n  ]\n}",
+                          "options": {
+                            "raw": {
+                              "headerFamily": "json",
+                              "language": "json"
+                            }
+                          }
+                        },
+                        "url": {
+                          "raw": "{{baseUrl}}/participants/:participantId/beneficiaries",
+                          "host": [
+                            "{{baseUrl}}"
+                          ],
+                          "path": [
+                            "participants",
+                            ":participantId",
+                            "beneficiaries"
+                          ],
+                          "variable": [
+                            {
+                              "key": "participantId",
+                              "value": "PT-10045892",
+                              "description": "Unique identifier for the retirement plan participant"
+                            }
+                          ]
+                        }
+                      },
+                      "status": "Bad Request",
+                      "code": 400,
+                      "_postman_previewlanguage": "json",
+                      "header": [
+                        {
+                          "key": "Content-Type",
+                          "value": "application/json"
+                        }
+                      ],
+                      "cookie": [],
+                      "body": "{\n  \"errorCode\": \"INVALID_ALLOCATION_SUM\",\n  \"message\": \"Primary beneficiary allocations must total exactly 100%.\",\n  \"correlationId\": \"9f8e7d6c-5b4a-3210-9876-543210fedcba\",\n  \"timestamp\": \"2026-12-24T14:30:00Z\",\n  \"details\": [\n    {\n      \"field\": \"beneficiaries\",\n      \"issue\": \"PRIMARY tier sum is 90; expected 100.\"\n    }\n  ]\n}"
+                    },
+                    {
+                      "name": "Missing, expired, or invalid JWT access token",
+                      "originalRequest": {
+                        "method": "PUT",
+                        "header": [
+                          {
+                            "description": "Optional UUID passed for end-to-end request tracing and audit logs",
+                            "key": "X-Correlation-Id",
+                            "value": "9f8e7d6c-5b4a-3210-9876-543210fedcba"
+                          },
+                          {
+                            "key": "Content-Type",
+                            "value": "application/json"
+                          },
+                          {
+                            "key": "Accept",
+                            "value": "application/json"
+                          },
+                          {
+                            "description": "Added as a part of security scheme: bearer",
+                            "key": "Authorization",
+                            "value": "Bearer <token>"
+                          }
+                        ],
+                        "body": {
+                          "mode": "raw",
+                          "raw": "{\n  \"spousalConsentSigned\": false,\n  \"beneficiaries\": [\n    {\n      \"type\": \"PRIMARY\",\n      \"firstName\": \"Anita\",\n      \"lastName\": \"Patel\",\n      \"relationship\": \"SPOUSE\",\n      \"dateOfBirth\": \"1990-05-14\",\n      \"allocationPercentage\": 100,\n      \"ssnLast4\": \"4821\"\n    }\n  ]\n}",
+                          "options": {
+                            "raw": {
+                              "headerFamily": "json",
+                              "language": "json"
+                            }
+                          }
+                        },
+                        "url": {
+                          "raw": "{{baseUrl}}/participants/:participantId/beneficiaries",
+                          "host": [
+                            "{{baseUrl}}"
+                          ],
+                          "path": [
+                            "participants",
+                            ":participantId",
+                            "beneficiaries"
+                          ],
+                          "variable": [
+                            {
+                              "key": "participantId",
+                              "value": "PT-10045892",
+                              "description": "Unique identifier for the retirement plan participant"
+                            }
+                          ]
+                        }
+                      },
+                      "status": "Unauthorized",
+                      "code": 401,
+                      "_postman_previewlanguage": "json",
+                      "header": [
+                        {
+                          "key": "Content-Type",
+                          "value": "application/json"
+                        }
+                      ],
+                      "cookie": [],
+                      "body": "{\n  \"errorCode\": \"UNAUTHORIZED\",\n  \"message\": \"Authentication token is missing or expired.\",\n  \"correlationId\": \"9f8e7d6c-5b4a-3210-9876-543210fedcba\",\n  \"timestamp\": \"2026-12-24T14:30:00Z\"\n}"
+                    },
+                    {
+                      "name": "Authenticated user is not authorized to access this participant's record",
+                      "originalRequest": {
+                        "method": "PUT",
+                        "header": [
+                          {
+                            "description": "Optional UUID passed for end-to-end request tracing and audit logs",
+                            "key": "X-Correlation-Id",
+                            "value": "9f8e7d6c-5b4a-3210-9876-543210fedcba"
+                          },
+                          {
+                            "key": "Content-Type",
+                            "value": "application/json"
+                          },
+                          {
+                            "key": "Accept",
+                            "value": "application/json"
+                          },
+                          {
+                            "description": "Added as a part of security scheme: bearer",
+                            "key": "Authorization",
+                            "value": "Bearer <token>"
+                          }
+                        ],
+                        "body": {
+                          "mode": "raw",
+                          "raw": "{\n  \"spousalConsentSigned\": false,\n  \"beneficiaries\": [\n    {\n      \"type\": \"PRIMARY\",\n      \"firstName\": \"Anita\",\n      \"lastName\": \"Patel\",\n      \"relationship\": \"SPOUSE\",\n      \"dateOfBirth\": \"1990-05-14\",\n      \"allocationPercentage\": 100,\n      \"ssnLast4\": \"4821\"\n    }\n  ]\n}",
+                          "options": {
+                            "raw": {
+                              "headerFamily": "json",
+                              "language": "json"
+                            }
+                          }
+                        },
+                        "url": {
+                          "raw": "{{baseUrl}}/participants/:participantId/beneficiaries",
+                          "host": [
+                            "{{baseUrl}}"
+                          ],
+                          "path": [
+                            "participants",
+                            ":participantId",
+                            "beneficiaries"
+                          ],
+                          "variable": [
+                            {
+                              "key": "participantId",
+                              "value": "PT-10045892",
+                              "description": "Unique identifier for the retirement plan participant"
+                            }
+                          ]
+                        }
+                      },
+                      "status": "Forbidden",
+                      "code": 403,
+                      "_postman_previewlanguage": "json",
+                      "header": [
+                        {
+                          "key": "Content-Type",
+                          "value": "application/json"
+                        }
+                      ],
+                      "cookie": [],
+                      "body": "{\n  \"errorCode\": \"FORBIDDEN\",\n  \"message\": \"You do not have permission to view or modify this participant account.\",\n  \"correlationId\": \"9f8e7d6c-5b4a-3210-9876-543210fedcba\",\n  \"timestamp\": \"2026-12-24T14:30:00Z\"\n}"
+                    },
+                    {
+                      "name": "Participant ID not found",
+                      "originalRequest": {
+                        "method": "PUT",
+                        "header": [
+                          {
+                            "description": "Optional UUID passed for end-to-end request tracing and audit logs",
+                            "key": "X-Correlation-Id",
+                            "value": "9f8e7d6c-5b4a-3210-9876-543210fedcba"
+                          },
+                          {
+                            "key": "Content-Type",
+                            "value": "application/json"
+                          },
+                          {
+                            "key": "Accept",
+                            "value": "application/json"
+                          },
+                          {
+                            "description": "Added as a part of security scheme: bearer",
+                            "key": "Authorization",
+                            "value": "Bearer <token>"
+                          }
+                        ],
+                        "body": {
+                          "mode": "raw",
+                          "raw": "{\n  \"spousalConsentSigned\": false,\n  \"beneficiaries\": [\n    {\n      \"type\": \"PRIMARY\",\n      \"firstName\": \"Anita\",\n      \"lastName\": \"Patel\",\n      \"relationship\": \"SPOUSE\",\n      \"dateOfBirth\": \"1990-05-14\",\n      \"allocationPercentage\": 100,\n      \"ssnLast4\": \"4821\"\n    }\n  ]\n}",
+                          "options": {
+                            "raw": {
+                              "headerFamily": "json",
+                              "language": "json"
+                            }
+                          }
+                        },
+                        "url": {
+                          "raw": "{{baseUrl}}/participants/:participantId/beneficiaries",
+                          "host": [
+                            "{{baseUrl}}"
+                          ],
+                          "path": [
+                            "participants",
+                            ":participantId",
+                            "beneficiaries"
+                          ],
+                          "variable": [
+                            {
+                              "key": "participantId",
+                              "value": "PT-10045892",
+                              "description": "Unique identifier for the retirement plan participant"
+                            }
+                          ]
+                        }
+                      },
+                      "status": "Not Found",
+                      "code": 404,
+                      "_postman_previewlanguage": "json",
+                      "header": [
+                        {
+                          "key": "Content-Type",
+                          "value": "application/json"
+                        }
+                      ],
+                      "cookie": [],
+                      "body": "{\n  \"errorCode\": \"PARTICIPANT_NOT_FOUND\",\n  \"message\": \"No active participant found with the provided ID.\",\n  \"correlationId\": \"9f8e7d6c-5b4a-3210-9876-543210fedcba\",\n  \"timestamp\": \"2026-12-24T14:30:00Z\"\n}"
+                    },
+                    {
+                      "name": "Unexpected server error",
+                      "originalRequest": {
+                        "method": "PUT",
+                        "header": [
+                          {
+                            "description": "Optional UUID passed for end-to-end request tracing and audit logs",
+                            "key": "X-Correlation-Id",
+                            "value": "9f8e7d6c-5b4a-3210-9876-543210fedcba"
+                          },
+                          {
+                            "key": "Content-Type",
+                            "value": "application/json"
+                          },
+                          {
+                            "key": "Accept",
+                            "value": "application/json"
+                          },
+                          {
+                            "description": "Added as a part of security scheme: bearer",
+                            "key": "Authorization",
+                            "value": "Bearer <token>"
+                          }
+                        ],
+                        "body": {
+                          "mode": "raw",
+                          "raw": "{\n  \"spousalConsentSigned\": false,\n  \"beneficiaries\": [\n    {\n      \"type\": \"PRIMARY\",\n      \"firstName\": \"Anita\",\n      \"lastName\": \"Patel\",\n      \"relationship\": \"SPOUSE\",\n      \"dateOfBirth\": \"1990-05-14\",\n      \"allocationPercentage\": 100,\n      \"ssnLast4\": \"4821\"\n    }\n  ]\n}",
+                          "options": {
+                            "raw": {
+                              "headerFamily": "json",
+                              "language": "json"
+                            }
+                          }
+                        },
+                        "url": {
+                          "raw": "{{baseUrl}}/participants/:participantId/beneficiaries",
+                          "host": [
+                            "{{baseUrl}}"
+                          ],
+                          "path": [
+                            "participants",
+                            ":participantId",
+                            "beneficiaries"
+                          ],
+                          "variable": [
+                            {
+                              "key": "participantId",
+                              "value": "PT-10045892",
+                              "description": "Unique identifier for the retirement plan participant"
+                            }
+                          ]
+                        }
+                      },
+                      "status": "Internal Server Error",
+                      "code": 500,
+                      "_postman_previewlanguage": "json",
+                      "header": [
+                        {
+                          "key": "Content-Type",
+                          "value": "application/json"
+                        }
+                      ],
+                      "cookie": [],
+                      "body": "{\n  \"errorCode\": \"INTERNAL_ERROR\",\n  \"message\": \"An unexpected error occurred. Please try again later.\",\n  \"correlationId\": \"9f8e7d6c-5b4a-3210-9876-543210fedcba\",\n  \"timestamp\": \"2026-12-24T14:30:00Z\"\n}"
+                    }
+                  ]
+                },
+                {
+                  "name": "PUT Beneficiaries — Happy Path (200 OK)",
+                  "event": [
+                    {
+                      "listen": "test",
+                      "script": {
+                        "type": "text/javascript",
+                        "exec": [
+                          "pm.test(\"Status code is 200 OK\", function () {",
+                          "    pm.response.to.have.status(200);",
+                          "});",
+                          "",
+                          "pm.test(\"Updated timestamp is returned\", function () {",
+                          "    const json = pm.response.json();",
+                          "    pm.expect(json).to.have.property(\"lastUpdatedAt\");",
+                          "});"
+                        ]
+                      }
+                    }
+                  ],
+                  "request": {
+                    "method": "PUT",
+                    "header": [
+                      {
+                        "key": "X-Correlation-Id",
+                        "value": "9f8e7d6c-5b4a-3210-9876-543210fedcba",
+                        "description": "Optional UUID passed for end-to-end request tracing and audit logs"
+                      },
+                      {
+                        "key": "Content-Type",
+                        "value": "application/json"
+                      },
+                      {
+                        "key": "Accept",
+                        "value": "application/json"
+                      }
+                    ],
+                    "body": {
+                      "mode": "raw",
+                      "raw": "{\n  \"spousalConsentSigned\": false,\n  \"beneficiaries\": [\n    {\n      \"type\": \"PRIMARY\",\n      \"firstName\": \"Anita\",\n      \"lastName\": \"Patel\",\n      \"relationship\": \"SPOUSE\",\n      \"dateOfBirth\": \"1990-05-14\",\n      \"allocationPercentage\": 100,\n      \"ssnLast4\": \"4821\"\n    }\n  ]\n}",
+                      "options": {
+                        "raw": {
+                          "language": "json"
+                        }
+                      }
+                    },
+                    "url": {
+                      "raw": "{{baseUrl}}/participants/:participantId/beneficiaries",
+                      "host": [
+                        "{{baseUrl}}"
+                      ],
+                      "path": [
+                        "participants",
+                        ":participantId",
+                        "beneficiaries"
+                      ],
+                      "variable": [
+                        {
+                          "key": "participantId",
+                          "value": "PT-10045892",
+                          "description": "Unique identifier for the retirement plan participant"
+                        }
+                      ]
+                    },
+                    "description": "Replaces the participant's active beneficiary list. All primary beneficiary percentages must total exactly 100. If any contingent beneficiaries are provided, their percentages must also total 100.\n"
+                  },
+                  "response": [
+                    {
+                      "name": "Beneficiaries updated successfully",
+                      "originalRequest": {
+                        "method": "PUT",
+                        "header": [
+                          {
+                            "description": "Optional UUID passed for end-to-end request tracing and audit logs",
+                            "key": "X-Correlation-Id",
+                            "value": "9f8e7d6c-5b4a-3210-9876-543210fedcba"
+                          },
+                          {
+                            "key": "Content-Type",
+                            "value": "application/json"
+                          },
+                          {
+                            "key": "Accept",
+                            "value": "application/json"
+                          },
+                          {
+                            "description": "Added as a part of security scheme: bearer",
+                            "key": "Authorization",
+                            "value": "Bearer <token>"
+                          }
+                        ],
+                        "body": {
+                          "mode": "raw",
+                          "raw": "{\n  \"spousalConsentSigned\": false,\n  \"beneficiaries\": [\n    {\n      \"type\": \"PRIMARY\",\n      \"firstName\": \"Anita\",\n      \"lastName\": \"Patel\",\n      \"relationship\": \"SPOUSE\",\n      \"dateOfBirth\": \"1990-05-14\",\n      \"allocationPercentage\": 100,\n      \"ssnLast4\": \"4821\"\n    }\n  ]\n}",
+                          "options": {
+                            "raw": {
+                              "headerFamily": "json",
+                              "language": "json"
+                            }
+                          }
+                        },
+                        "url": {
+                          "raw": "{{baseUrl}}/participants/:participantId/beneficiaries",
+                          "host": [
+                            "{{baseUrl}}"
+                          ],
+                          "path": [
+                            "participants",
+                            ":participantId",
+                            "beneficiaries"
+                          ],
+                          "variable": [
+                            {
+                              "key": "participantId",
+                              "value": "PT-10045892",
+                              "description": "Unique identifier for the retirement plan participant"
+                            }
+                          ]
+                        }
+                      },
+                      "status": "OK",
+                      "code": 200,
+                      "_postman_previewlanguage": "json",
+                      "header": [
+                        {
+                          "key": "Content-Type",
+                          "value": "application/json"
+                        }
+                      ],
+                      "cookie": [],
+                      "body": "{\n  \"participantId\": \"PT-10045892\",\n  \"lastUpdatedAt\": \"2026-12-24T14:25:00Z\",\n  \"beneficiaries\": [\n    {\n      \"type\": \"CONTINGENT\",\n      \"firstName\": \"Anita\",\n      \"lastName\": \"Patel\",\n      \"relationship\": \"PARENT\",\n      \"dateOfBirth\": \"1990-05-14\",\n      \"allocationPercentage\": 100,\n      \"beneficiaryId\": \"550e8400-e29b-41d4-a716-446655440000\",\n      \"ssnLast4\": \"4821\"\n    },\n    {\n      \"type\": \"PRIMARY\",\n      \"firstName\": \"Anita\",\n      \"lastName\": \"Patel\",\n      \"relationship\": \"OTHER\",\n      \"dateOfBirth\": \"1990-05-14\",\n      \"allocationPercentage\": 100,\n      \"beneficiaryId\": \"550e8400-e29b-41d4-a716-446655440000\",\n      \"ssnLast4\": \"4821\"\n    }\n  ]\n}"
+                    },
+                    {
+                      "name": "Validation error (e.g., allocation sum != 100, missing spousal consent, invalid field format)",
+                      "originalRequest": {
+                        "method": "PUT",
+                        "header": [
+                          {
+                            "description": "Optional UUID passed for end-to-end request tracing and audit logs",
+                            "key": "X-Correlation-Id",
+                            "value": "9f8e7d6c-5b4a-3210-9876-543210fedcba"
+                          },
+                          {
+                            "key": "Content-Type",
+                            "value": "application/json"
+                          },
+                          {
+                            "key": "Accept",
+                            "value": "application/json"
+                          },
+                          {
+                            "description": "Added as a part of security scheme: bearer",
+                            "key": "Authorization",
+                            "value": "Bearer <token>"
+                          }
+                        ],
+                        "body": {
+                          "mode": "raw",
+                          "raw": "{\n  \"spousalConsentSigned\": false,\n  \"beneficiaries\": [\n    {\n      \"type\": \"PRIMARY\",\n      \"firstName\": \"Anita\",\n      \"lastName\": \"Patel\",\n      \"relationship\": \"SPOUSE\",\n      \"dateOfBirth\": \"1990-05-14\",\n      \"allocationPercentage\": 100,\n      \"ssnLast4\": \"4821\"\n    }\n  ]\n}",
+                          "options": {
+                            "raw": {
+                              "headerFamily": "json",
+                              "language": "json"
+                            }
+                          }
+                        },
+                        "url": {
+                          "raw": "{{baseUrl}}/participants/:participantId/beneficiaries",
+                          "host": [
+                            "{{baseUrl}}"
+                          ],
+                          "path": [
+                            "participants",
+                            ":participantId",
+                            "beneficiaries"
+                          ],
+                          "variable": [
+                            {
+                              "key": "participantId",
+                              "value": "PT-10045892",
+                              "description": "Unique identifier for the retirement plan participant"
+                            }
+                          ]
+                        }
+                      },
+                      "status": "Bad Request",
+                      "code": 400,
+                      "_postman_previewlanguage": "json",
+                      "header": [
+                        {
+                          "key": "Content-Type",
+                          "value": "application/json"
+                        }
+                      ],
+                      "cookie": [],
+                      "body": "{\n  \"errorCode\": \"INVALID_ALLOCATION_SUM\",\n  \"message\": \"Primary beneficiary allocations must total exactly 100%.\",\n  \"correlationId\": \"9f8e7d6c-5b4a-3210-9876-543210fedcba\",\n  \"timestamp\": \"2026-12-24T14:30:00Z\",\n  \"details\": [\n    {\n      \"field\": \"beneficiaries\",\n      \"issue\": \"PRIMARY tier sum is 90; expected 100.\"\n    }\n  ]\n}"
+                    },
+                    {
+                      "name": "Missing, expired, or invalid JWT access token",
+                      "originalRequest": {
+                        "method": "PUT",
+                        "header": [
+                          {
+                            "description": "Optional UUID passed for end-to-end request tracing and audit logs",
+                            "key": "X-Correlation-Id",
+                            "value": "9f8e7d6c-5b4a-3210-9876-543210fedcba"
+                          },
+                          {
+                            "key": "Content-Type",
+                            "value": "application/json"
+                          },
+                          {
+                            "key": "Accept",
+                            "value": "application/json"
+                          },
+                          {
+                            "description": "Added as a part of security scheme: bearer",
+                            "key": "Authorization",
+                            "value": "Bearer <token>"
+                          }
+                        ],
+                        "body": {
+                          "mode": "raw",
+                          "raw": "{\n  \"spousalConsentSigned\": false,\n  \"beneficiaries\": [\n    {\n      \"type\": \"PRIMARY\",\n      \"firstName\": \"Anita\",\n      \"lastName\": \"Patel\",\n      \"relationship\": \"SPOUSE\",\n      \"dateOfBirth\": \"1990-05-14\",\n      \"allocationPercentage\": 100,\n      \"ssnLast4\": \"4821\"\n    }\n  ]\n}",
+                          "options": {
+                            "raw": {
+                              "headerFamily": "json",
+                              "language": "json"
+                            }
+                          }
+                        },
+                        "url": {
+                          "raw": "{{baseUrl}}/participants/:participantId/beneficiaries",
+                          "host": [
+                            "{{baseUrl}}"
+                          ],
+                          "path": [
+                            "participants",
+                            ":participantId",
+                            "beneficiaries"
+                          ],
+                          "variable": [
+                            {
+                              "key": "participantId",
+                              "value": "PT-10045892",
+                              "description": "Unique identifier for the retirement plan participant"
+                            }
+                          ]
+                        }
+                      },
+                      "status": "Unauthorized",
+                      "code": 401,
+                      "_postman_previewlanguage": "json",
+                      "header": [
+                        {
+                          "key": "Content-Type",
+                          "value": "application/json"
+                        }
+                      ],
+                      "cookie": [],
+                      "body": "{\n  \"errorCode\": \"UNAUTHORIZED\",\n  \"message\": \"Authentication token is missing or expired.\",\n  \"correlationId\": \"9f8e7d6c-5b4a-3210-9876-543210fedcba\",\n  \"timestamp\": \"2026-12-24T14:30:00Z\"\n}"
+                    },
+                    {
+                      "name": "Authenticated user is not authorized to access this participant's record",
+                      "originalRequest": {
+                        "method": "PUT",
+                        "header": [
+                          {
+                            "description": "Optional UUID passed for end-to-end request tracing and audit logs",
+                            "key": "X-Correlation-Id",
+                            "value": "9f8e7d6c-5b4a-3210-9876-543210fedcba"
+                          },
+                          {
+                            "key": "Content-Type",
+                            "value": "application/json"
+                          },
+                          {
+                            "key": "Accept",
+                            "value": "application/json"
+                          },
+                          {
+                            "description": "Added as a part of security scheme: bearer",
+                            "key": "Authorization",
+                            "value": "Bearer <token>"
+                          }
+                        ],
+                        "body": {
+                          "mode": "raw",
+                          "raw": "{\n  \"spousalConsentSigned\": false,\n  \"beneficiaries\": [\n    {\n      \"type\": \"PRIMARY\",\n      \"firstName\": \"Anita\",\n      \"lastName\": \"Patel\",\n      \"relationship\": \"SPOUSE\",\n      \"dateOfBirth\": \"1990-05-14\",\n      \"allocationPercentage\": 100,\n      \"ssnLast4\": \"4821\"\n    }\n  ]\n}",
+                          "options": {
+                            "raw": {
+                              "headerFamily": "json",
+                              "language": "json"
+                            }
+                          }
+                        },
+                        "url": {
+                          "raw": "{{baseUrl}}/participants/:participantId/beneficiaries",
+                          "host": [
+                            "{{baseUrl}}"
+                          ],
+                          "path": [
+                            "participants",
+                            ":participantId",
+                            "beneficiaries"
+                          ],
+                          "variable": [
+                            {
+                              "key": "participantId",
+                              "value": "PT-10045892",
+                              "description": "Unique identifier for the retirement plan participant"
+                            }
+                          ]
+                        }
+                      },
+                      "status": "Forbidden",
+                      "code": 403,
+                      "_postman_previewlanguage": "json",
+                      "header": [
+                        {
+                          "key": "Content-Type",
+                          "value": "application/json"
+                        }
+                      ],
+                      "cookie": [],
+                      "body": "{\n  \"errorCode\": \"FORBIDDEN\",\n  \"message\": \"You do not have permission to view or modify this participant account.\",\n  \"correlationId\": \"9f8e7d6c-5b4a-3210-9876-543210fedcba\",\n  \"timestamp\": \"2026-12-24T14:30:00Z\"\n}"
+                    },
+                    {
+                      "name": "Participant ID not found",
+                      "originalRequest": {
+                        "method": "PUT",
+                        "header": [
+                          {
+                            "description": "Optional UUID passed for end-to-end request tracing and audit logs",
+                            "key": "X-Correlation-Id",
+                            "value": "9f8e7d6c-5b4a-3210-9876-543210fedcba"
+                          },
+                          {
+                            "key": "Content-Type",
+                            "value": "application/json"
+                          },
+                          {
+                            "key": "Accept",
+                            "value": "application/json"
+                          },
+                          {
+                            "description": "Added as a part of security scheme: bearer",
+                            "key": "Authorization",
+                            "value": "Bearer <token>"
+                          }
+                        ],
+                        "body": {
+                          "mode": "raw",
+                          "raw": "{\n  \"spousalConsentSigned\": false,\n  \"beneficiaries\": [\n    {\n      \"type\": \"PRIMARY\",\n      \"firstName\": \"Anita\",\n      \"lastName\": \"Patel\",\n      \"relationship\": \"SPOUSE\",\n      \"dateOfBirth\": \"1990-05-14\",\n      \"allocationPercentage\": 100,\n      \"ssnLast4\": \"4821\"\n    }\n  ]\n}",
+                          "options": {
+                            "raw": {
+                              "headerFamily": "json",
+                              "language": "json"
+                            }
+                          }
+                        },
+                        "url": {
+                          "raw": "{{baseUrl}}/participants/:participantId/beneficiaries",
+                          "host": [
+                            "{{baseUrl}}"
+                          ],
+                          "path": [
+                            "participants",
+                            ":participantId",
+                            "beneficiaries"
+                          ],
+                          "variable": [
+                            {
+                              "key": "participantId",
+                              "value": "PT-10045892",
+                              "description": "Unique identifier for the retirement plan participant"
+                            }
+                          ]
+                        }
+                      },
+                      "status": "Not Found",
+                      "code": 404,
+                      "_postman_previewlanguage": "json",
+                      "header": [
+                        {
+                          "key": "Content-Type",
+                          "value": "application/json"
+                        }
+                      ],
+                      "cookie": [],
+                      "body": "{\n  \"errorCode\": \"PARTICIPANT_NOT_FOUND\",\n  \"message\": \"No active participant found with the provided ID.\",\n  \"correlationId\": \"9f8e7d6c-5b4a-3210-9876-543210fedcba\",\n  \"timestamp\": \"2026-12-24T14:30:00Z\"\n}"
+                    },
+                    {
+                      "name": "Unexpected server error",
+                      "originalRequest": {
+                        "method": "PUT",
+                        "header": [
+                          {
+                            "description": "Optional UUID passed for end-to-end request tracing and audit logs",
+                            "key": "X-Correlation-Id",
+                            "value": "9f8e7d6c-5b4a-3210-9876-543210fedcba"
+                          },
+                          {
+                            "key": "Content-Type",
+                            "value": "application/json"
+                          },
+                          {
+                            "key": "Accept",
+                            "value": "application/json"
+                          },
+                          {
+                            "description": "Added as a part of security scheme: bearer",
+                            "key": "Authorization",
+                            "value": "Bearer <token>"
+                          }
+                        ],
+                        "body": {
+                          "mode": "raw",
+                          "raw": "{\n  \"spousalConsentSigned\": false,\n  \"beneficiaries\": [\n    {\n      \"type\": \"PRIMARY\",\n      \"firstName\": \"Anita\",\n      \"lastName\": \"Patel\",\n      \"relationship\": \"SPOUSE\",\n      \"dateOfBirth\": \"1990-05-14\",\n      \"allocationPercentage\": 100,\n      \"ssnLast4\": \"4821\"\n    }\n  ]\n}",
+                          "options": {
+                            "raw": {
+                              "headerFamily": "json",
+                              "language": "json"
+                            }
+                          }
+                        },
+                        "url": {
+                          "raw": "{{baseUrl}}/participants/:participantId/beneficiaries",
+                          "host": [
+                            "{{baseUrl}}"
+                          ],
+                          "path": [
+                            "participants",
+                            ":participantId",
+                            "beneficiaries"
+                          ],
+                          "variable": [
+                            {
+                              "key": "participantId",
+                              "value": "PT-10045892",
+                              "description": "Unique identifier for the retirement plan participant"
+                            }
+                          ]
+                        }
+                      },
+                      "status": "Internal Server Error",
+                      "code": 500,
+                      "_postman_previewlanguage": "json",
+                      "header": [
+                        {
+                          "key": "Content-Type",
+                          "value": "application/json"
+                        }
+                      ],
+                      "cookie": [],
+                      "body": "{\n  \"errorCode\": \"INTERNAL_ERROR\",\n  \"message\": \"An unexpected error occurred. Please try again later.\",\n  \"correlationId\": \"9f8e7d6c-5b4a-3210-9876-543210fedcba\",\n  \"timestamp\": \"2026-12-24T14:30:00Z\"\n}"
+                    }
+                  ]
+                },
+                {
+                  "name": "PUT Beneficiaries — Allocation Sum 90% (400 Bad Request)",
+                  "event": [
+                    {
+                      "listen": "test",
+                      "script": {
+                        "type": "text/javascript",
+                        "exec": [
+                          "pm.test(\"Status code is 400 Bad Request\", function () {",
+                          "    pm.response.to.have.status(400);",
+                          "});",
+                          "",
+                          "pm.test(\"Error code is INVALID_ALLOCATION_SUM\", function () {",
+                          "    const json = pm.response.json();",
+                          "    pm.expect(json.errorCode).to.eql(\"INVALID_ALLOCATION_SUM\");",
+                          "});"
+                        ]
+                      }
+                    }
+                  ],
+                  "request": {
+                    "method": "PUT",
+                    "header": [
+                      {
+                        "key": "X-Correlation-Id",
+                        "value": "9f8e7d6c-5b4a-3210-9876-543210fedcba",
+                        "description": "Optional UUID passed for end-to-end request tracing and audit logs"
+                      },
+                      {
+                        "key": "Content-Type",
+                        "value": "application/json"
+                      },
+                      {
+                        "key": "Accept",
+                        "value": "application/json"
+                      },
+                      {
+                        "key": "x-mock-response-code",
+                        "value": "400"
+                      }
+                    ],
+                    "body": {
+                      "mode": "raw",
+                      "raw": "{\n  \"spousalConsentSigned\": false,\n  \"beneficiaries\": [\n    {\n      \"type\": \"PRIMARY\",\n      \"firstName\": \"Anita\",\n      \"lastName\": \"Patel\",\n      \"relationship\": \"SPOUSE\",\n      \"dateOfBirth\": \"1990-05-14\",\n      \"allocationPercentage\": 90,\n      \"ssnLast4\": \"4821\"\n    }\n  ]\n}",
+                      "options": {
+                        "raw": {
+                          "language": "json"
+                        }
+                      }
+                    },
+                    "url": {
+                      "raw": "{{baseUrl}}/participants/:participantId/beneficiaries",
+                      "host": [
+                        "{{baseUrl}}"
+                      ],
+                      "path": [
+                        "participants",
+                        ":participantId",
+                        "beneficiaries"
+                      ],
+                      "variable": [
+                        {
+                          "key": "participantId",
+                          "value": "PT-10045892",
+                          "description": "Unique identifier for the retirement plan participant"
+                        }
+                      ]
+                    },
+                    "description": "Replaces the participant's active beneficiary list. All primary beneficiary percentages must total exactly 100. If any contingent beneficiaries are provided, their percentages must also total 100.\n"
+                  },
+                  "response": [
+                    {
+                      "name": "Beneficiaries updated successfully",
+                      "originalRequest": {
+                        "method": "PUT",
+                        "header": [
+                          {
+                            "description": "Optional UUID passed for end-to-end request tracing and audit logs",
+                            "key": "X-Correlation-Id",
+                            "value": "9f8e7d6c-5b4a-3210-9876-543210fedcba"
+                          },
+                          {
+                            "key": "Content-Type",
+                            "value": "application/json"
+                          },
+                          {
+                            "key": "Accept",
+                            "value": "application/json"
+                          },
+                          {
+                            "description": "Added as a part of security scheme: bearer",
+                            "key": "Authorization",
+                            "value": "Bearer <token>"
+                          }
+                        ],
+                        "body": {
+                          "mode": "raw",
+                          "raw": "{\n  \"spousalConsentSigned\": false,\n  \"beneficiaries\": [\n    {\n      \"type\": \"PRIMARY\",\n      \"firstName\": \"Anita\",\n      \"lastName\": \"Patel\",\n      \"relationship\": \"SPOUSE\",\n      \"dateOfBirth\": \"1990-05-14\",\n      \"allocationPercentage\": 100,\n      \"ssnLast4\": \"4821\"\n    }\n  ]\n}",
+                          "options": {
+                            "raw": {
+                              "headerFamily": "json",
+                              "language": "json"
+                            }
+                          }
+                        },
+                        "url": {
+                          "raw": "{{baseUrl}}/participants/:participantId/beneficiaries",
+                          "host": [
+                            "{{baseUrl}}"
+                          ],
+                          "path": [
+                            "participants",
+                            ":participantId",
+                            "beneficiaries"
+                          ],
+                          "variable": [
+                            {
+                              "key": "participantId",
+                              "value": "PT-10045892",
+                              "description": "Unique identifier for the retirement plan participant"
+                            }
+                          ]
+                        }
+                      },
+                      "status": "OK",
+                      "code": 200,
+                      "_postman_previewlanguage": "json",
+                      "header": [
+                        {
+                          "key": "Content-Type",
+                          "value": "application/json"
+                        }
+                      ],
+                      "cookie": [],
+                      "body": "{\n  \"participantId\": \"PT-10045892\",\n  \"lastUpdatedAt\": \"2026-12-24T14:25:00Z\",\n  \"beneficiaries\": [\n    {\n      \"type\": \"CONTINGENT\",\n      \"firstName\": \"Anita\",\n      \"lastName\": \"Patel\",\n      \"relationship\": \"PARENT\",\n      \"dateOfBirth\": \"1990-05-14\",\n      \"allocationPercentage\": 100,\n      \"beneficiaryId\": \"550e8400-e29b-41d4-a716-446655440000\",\n      \"ssnLast4\": \"4821\"\n    },\n    {\n      \"type\": \"PRIMARY\",\n      \"firstName\": \"Anita\",\n      \"lastName\": \"Patel\",\n      \"relationship\": \"OTHER\",\n      \"dateOfBirth\": \"1990-05-14\",\n      \"allocationPercentage\": 100,\n      \"beneficiaryId\": \"550e8400-e29b-41d4-a716-446655440000\",\n      \"ssnLast4\": \"4821\"\n    }\n  ]\n}"
+                    },
+                    {
+                      "name": "Validation error (e.g., allocation sum != 100, missing spousal consent, invalid field format)",
+                      "originalRequest": {
+                        "method": "PUT",
+                        "header": [
+                          {
+                            "description": "Optional UUID passed for end-to-end request tracing and audit logs",
+                            "key": "X-Correlation-Id",
+                            "value": "9f8e7d6c-5b4a-3210-9876-543210fedcba"
+                          },
+                          {
+                            "key": "Content-Type",
+                            "value": "application/json"
+                          },
+                          {
+                            "key": "Accept",
+                            "value": "application/json"
+                          },
+                          {
+                            "description": "Added as a part of security scheme: bearer",
+                            "key": "Authorization",
+                            "value": "Bearer <token>"
+                          }
+                        ],
+                        "body": {
+                          "mode": "raw",
+                          "raw": "{\n  \"spousalConsentSigned\": false,\n  \"beneficiaries\": [\n    {\n      \"type\": \"PRIMARY\",\n      \"firstName\": \"Anita\",\n      \"lastName\": \"Patel\",\n      \"relationship\": \"SPOUSE\",\n      \"dateOfBirth\": \"1990-05-14\",\n      \"allocationPercentage\": 100,\n      \"ssnLast4\": \"4821\"\n    }\n  ]\n}",
+                          "options": {
+                            "raw": {
+                              "headerFamily": "json",
+                              "language": "json"
+                            }
+                          }
+                        },
+                        "url": {
+                          "raw": "{{baseUrl}}/participants/:participantId/beneficiaries",
+                          "host": [
+                            "{{baseUrl}}"
+                          ],
+                          "path": [
+                            "participants",
+                            ":participantId",
+                            "beneficiaries"
+                          ],
+                          "variable": [
+                            {
+                              "key": "participantId",
+                              "value": "PT-10045892",
+                              "description": "Unique identifier for the retirement plan participant"
+                            }
+                          ]
+                        }
+                      },
+                      "status": "Bad Request",
+                      "code": 400,
+                      "_postman_previewlanguage": "json",
+                      "header": [
+                        {
+                          "key": "Content-Type",
+                          "value": "application/json"
+                        }
+                      ],
+                      "cookie": [],
+                      "body": "{\n  \"errorCode\": \"INVALID_ALLOCATION_SUM\",\n  \"message\": \"Primary beneficiary allocations must total exactly 100%.\",\n  \"correlationId\": \"9f8e7d6c-5b4a-3210-9876-543210fedcba\",\n  \"timestamp\": \"2026-12-24T14:30:00Z\",\n  \"details\": [\n    {\n      \"field\": \"beneficiaries\",\n      \"issue\": \"PRIMARY tier sum is 90; expected 100.\"\n    }\n  ]\n}"
+                    },
+                    {
+                      "name": "Missing, expired, or invalid JWT access token",
+                      "originalRequest": {
+                        "method": "PUT",
+                        "header": [
+                          {
+                            "description": "Optional UUID passed for end-to-end request tracing and audit logs",
+                            "key": "X-Correlation-Id",
+                            "value": "9f8e7d6c-5b4a-3210-9876-543210fedcba"
+                          },
+                          {
+                            "key": "Content-Type",
+                            "value": "application/json"
+                          },
+                          {
+                            "key": "Accept",
+                            "value": "application/json"
+                          },
+                          {
+                            "description": "Added as a part of security scheme: bearer",
+                            "key": "Authorization",
+                            "value": "Bearer <token>"
+                          }
+                        ],
+                        "body": {
+                          "mode": "raw",
+                          "raw": "{\n  \"spousalConsentSigned\": false,\n  \"beneficiaries\": [\n    {\n      \"type\": \"PRIMARY\",\n      \"firstName\": \"Anita\",\n      \"lastName\": \"Patel\",\n      \"relationship\": \"SPOUSE\",\n      \"dateOfBirth\": \"1990-05-14\",\n      \"allocationPercentage\": 100,\n      \"ssnLast4\": \"4821\"\n    }\n  ]\n}",
+                          "options": {
+                            "raw": {
+                              "headerFamily": "json",
+                              "language": "json"
+                            }
+                          }
+                        },
+                        "url": {
+                          "raw": "{{baseUrl}}/participants/:participantId/beneficiaries",
+                          "host": [
+                            "{{baseUrl}}"
+                          ],
+                          "path": [
+                            "participants",
+                            ":participantId",
+                            "beneficiaries"
+                          ],
+                          "variable": [
+                            {
+                              "key": "participantId",
+                              "value": "PT-10045892",
+                              "description": "Unique identifier for the retirement plan participant"
+                            }
+                          ]
+                        }
+                      },
+                      "status": "Unauthorized",
+                      "code": 401,
+                      "_postman_previewlanguage": "json",
+                      "header": [
+                        {
+                          "key": "Content-Type",
+                          "value": "application/json"
+                        }
+                      ],
+                      "cookie": [],
+                      "body": "{\n  \"errorCode\": \"UNAUTHORIZED\",\n  \"message\": \"Authentication token is missing or expired.\",\n  \"correlationId\": \"9f8e7d6c-5b4a-3210-9876-543210fedcba\",\n  \"timestamp\": \"2026-12-24T14:30:00Z\"\n}"
+                    },
+                    {
+                      "name": "Authenticated user is not authorized to access this participant's record",
+                      "originalRequest": {
+                        "method": "PUT",
+                        "header": [
+                          {
+                            "description": "Optional UUID passed for end-to-end request tracing and audit logs",
+                            "key": "X-Correlation-Id",
+                            "value": "9f8e7d6c-5b4a-3210-9876-543210fedcba"
+                          },
+                          {
+                            "key": "Content-Type",
+                            "value": "application/json"
+                          },
+                          {
+                            "key": "Accept",
+                            "value": "application/json"
+                          },
+                          {
+                            "description": "Added as a part of security scheme: bearer",
+                            "key": "Authorization",
+                            "value": "Bearer <token>"
+                          }
+                        ],
+                        "body": {
+                          "mode": "raw",
+                          "raw": "{\n  \"spousalConsentSigned\": false,\n  \"beneficiaries\": [\n    {\n      \"type\": \"PRIMARY\",\n      \"firstName\": \"Anita\",\n      \"lastName\": \"Patel\",\n      \"relationship\": \"SPOUSE\",\n      \"dateOfBirth\": \"1990-05-14\",\n      \"allocationPercentage\": 100,\n      \"ssnLast4\": \"4821\"\n    }\n  ]\n}",
+                          "options": {
+                            "raw": {
+                              "headerFamily": "json",
+                              "language": "json"
+                            }
+                          }
+                        },
+                        "url": {
+                          "raw": "{{baseUrl}}/participants/:participantId/beneficiaries",
+                          "host": [
+                            "{{baseUrl}}"
+                          ],
+                          "path": [
+                            "participants",
+                            ":participantId",
+                            "beneficiaries"
+                          ],
+                          "variable": [
+                            {
+                              "key": "participantId",
+                              "value": "PT-10045892",
+                              "description": "Unique identifier for the retirement plan participant"
+                            }
+                          ]
+                        }
+                      },
+                      "status": "Forbidden",
+                      "code": 403,
+                      "_postman_previewlanguage": "json",
+                      "header": [
+                        {
+                          "key": "Content-Type",
+                          "value": "application/json"
+                        }
+                      ],
+                      "cookie": [],
+                      "body": "{\n  \"errorCode\": \"FORBIDDEN\",\n  \"message\": \"You do not have permission to view or modify this participant account.\",\n  \"correlationId\": \"9f8e7d6c-5b4a-3210-9876-543210fedcba\",\n  \"timestamp\": \"2026-12-24T14:30:00Z\"\n}"
+                    },
+                    {
+                      "name": "Participant ID not found",
+                      "originalRequest": {
+                        "method": "PUT",
+                        "header": [
+                          {
+                            "description": "Optional UUID passed for end-to-end request tracing and audit logs",
+                            "key": "X-Correlation-Id",
+                            "value": "9f8e7d6c-5b4a-3210-9876-543210fedcba"
+                          },
+                          {
+                            "key": "Content-Type",
+                            "value": "application/json"
+                          },
+                          {
+                            "key": "Accept",
+                            "value": "application/json"
+                          },
+                          {
+                            "description": "Added as a part of security scheme: bearer",
+                            "key": "Authorization",
+                            "value": "Bearer <token>"
+                          }
+                        ],
+                        "body": {
+                          "mode": "raw",
+                          "raw": "{\n  \"spousalConsentSigned\": false,\n  \"beneficiaries\": [\n    {\n      \"type\": \"PRIMARY\",\n      \"firstName\": \"Anita\",\n      \"lastName\": \"Patel\",\n      \"relationship\": \"SPOUSE\",\n      \"dateOfBirth\": \"1990-05-14\",\n      \"allocationPercentage\": 100,\n      \"ssnLast4\": \"4821\"\n    }\n  ]\n}",
+                          "options": {
+                            "raw": {
+                              "headerFamily": "json",
+                              "language": "json"
+                            }
+                          }
+                        },
+                        "url": {
+                          "raw": "{{baseUrl}}/participants/:participantId/beneficiaries",
+                          "host": [
+                            "{{baseUrl}}"
+                          ],
+                          "path": [
+                            "participants",
+                            ":participantId",
+                            "beneficiaries"
+                          ],
+                          "variable": [
+                            {
+                              "key": "participantId",
+                              "value": "PT-10045892",
+                              "description": "Unique identifier for the retirement plan participant"
+                            }
+                          ]
+                        }
+                      },
+                      "status": "Not Found",
+                      "code": 404,
+                      "_postman_previewlanguage": "json",
+                      "header": [
+                        {
+                          "key": "Content-Type",
+                          "value": "application/json"
+                        }
+                      ],
+                      "cookie": [],
+                      "body": "{\n  \"errorCode\": \"PARTICIPANT_NOT_FOUND\",\n  \"message\": \"No active participant found with the provided ID.\",\n  \"correlationId\": \"9f8e7d6c-5b4a-3210-9876-543210fedcba\",\n  \"timestamp\": \"2026-12-24T14:30:00Z\"\n}"
+                    },
+                    {
+                      "name": "Unexpected server error",
+                      "originalRequest": {
+                        "method": "PUT",
+                        "header": [
+                          {
+                            "description": "Optional UUID passed for end-to-end request tracing and audit logs",
+                            "key": "X-Correlation-Id",
+                            "value": "9f8e7d6c-5b4a-3210-9876-543210fedcba"
+                          },
+                          {
+                            "key": "Content-Type",
+                            "value": "application/json"
+                          },
+                          {
+                            "key": "Accept",
+                            "value": "application/json"
+                          },
+                          {
+                            "description": "Added as a part of security scheme: bearer",
+                            "key": "Authorization",
+                            "value": "Bearer <token>"
+                          }
+                        ],
+                        "body": {
+                          "mode": "raw",
+                          "raw": "{\n  \"spousalConsentSigned\": false,\n  \"beneficiaries\": [\n    {\n      \"type\": \"PRIMARY\",\n      \"firstName\": \"Anita\",\n      \"lastName\": \"Patel\",\n      \"relationship\": \"SPOUSE\",\n      \"dateOfBirth\": \"1990-05-14\",\n      \"allocationPercentage\": 100,\n      \"ssnLast4\": \"4821\"\n    }\n  ]\n}",
+                          "options": {
+                            "raw": {
+                              "headerFamily": "json",
+                              "language": "json"
+                            }
+                          }
+                        },
+                        "url": {
+                          "raw": "{{baseUrl}}/participants/:participantId/beneficiaries",
+                          "host": [
+                            "{{baseUrl}}"
+                          ],
+                          "path": [
+                            "participants",
+                            ":participantId",
+                            "beneficiaries"
+                          ],
+                          "variable": [
+                            {
+                              "key": "participantId",
+                              "value": "PT-10045892",
+                              "description": "Unique identifier for the retirement plan participant"
+                            }
+                          ]
+                        }
+                      },
+                      "status": "Internal Server Error",
+                      "code": 500,
+                      "_postman_previewlanguage": "json",
+                      "header": [
+                        {
+                          "key": "Content-Type",
+                          "value": "application/json"
+                        }
+                      ],
+                      "cookie": [],
+                      "body": "{\n  \"errorCode\": \"INTERNAL_ERROR\",\n  \"message\": \"An unexpected error occurred. Please try again later.\",\n  \"correlationId\": \"9f8e7d6c-5b4a-3210-9876-543210fedcba\",\n  \"timestamp\": \"2026-12-24T14:30:00Z\"\n}"
+                    }
+                  ]
+                },
+                {
+                  "name": "PUT Beneficiaries — Missing/Invalid Token (401 Unauthorized)",
+                  "event": [
+                    {
+                      "listen": "test",
+                      "script": {
+                        "type": "text/javascript",
+                        "exec": [
+                          "pm.test(\"Status code is 401 Unauthorized\", function () {",
+                          "    pm.response.to.have.status(401);",
+                          "});",
+                          "",
+                          "pm.test(\"Error code is UNAUTHORIZED\", function () {",
+                          "    const json = pm.response.json();",
+                          "    pm.expect(json.errorCode).to.eql(\"UNAUTHORIZED\");",
+                          "});"
+                        ]
+                      }
+                    }
+                  ],
+                  "request": {
+                    "auth": {
+                      "type": "noauth"
+                    },
+                    "method": "PUT",
+                    "header": [
+                      {
+                        "key": "X-Correlation-Id",
+                        "value": "9f8e7d6c-5b4a-3210-9876-543210fedcba",
+                        "description": "Optional UUID passed for end-to-end request tracing and audit logs"
+                      },
+                      {
+                        "key": "Content-Type",
+                        "value": "application/json"
+                      },
+                      {
+                        "key": "Accept",
+                        "value": "application/json"
+                      },
+                      {
+                        "key": "x-mock-response-code",
+                        "value": "401"
+                      }
+                    ],
+                    "body": {
+                      "mode": "raw",
+                      "raw": "{\n  \"spousalConsentSigned\": false,\n  \"beneficiaries\": [\n    {\n      \"type\": \"PRIMARY\",\n      \"firstName\": \"Anita\",\n      \"lastName\": \"Patel\",\n      \"relationship\": \"SPOUSE\",\n      \"dateOfBirth\": \"1990-05-14\",\n      \"allocationPercentage\": 100,\n      \"ssnLast4\": \"4821\"\n    }\n  ]\n}",
+                      "options": {
+                        "raw": {
+                          "language": "json"
+                        }
+                      }
+                    },
+                    "url": {
+                      "raw": "{{baseUrl}}/participants/:participantId/beneficiaries",
+                      "host": [
+                        "{{baseUrl}}"
+                      ],
+                      "path": [
+                        "participants",
+                        ":participantId",
+                        "beneficiaries"
+                      ],
+                      "variable": [
+                        {
+                          "key": "participantId",
+                          "value": "PT-10045892",
+                          "description": "Unique identifier for the retirement plan participant"
+                        }
+                      ]
+                    },
+                    "description": "Replaces the participant's active beneficiary list. All primary beneficiary percentages must total exactly 100. If any contingent beneficiaries are provided, their percentages must also total 100.\n"
+                  },
+                  "response": [
+                    {
+                      "name": "Beneficiaries updated successfully",
+                      "originalRequest": {
+                        "method": "PUT",
+                        "header": [
+                          {
+                            "description": "Optional UUID passed for end-to-end request tracing and audit logs",
+                            "key": "X-Correlation-Id",
+                            "value": "9f8e7d6c-5b4a-3210-9876-543210fedcba"
+                          },
+                          {
+                            "key": "Content-Type",
+                            "value": "application/json"
+                          },
+                          {
+                            "key": "Accept",
+                            "value": "application/json"
+                          },
+                          {
+                            "description": "Added as a part of security scheme: bearer",
+                            "key": "Authorization",
+                            "value": "Bearer <token>"
+                          }
+                        ],
+                        "body": {
+                          "mode": "raw",
+                          "raw": "{\n  \"spousalConsentSigned\": false,\n  \"beneficiaries\": [\n    {\n      \"type\": \"PRIMARY\",\n      \"firstName\": \"Anita\",\n      \"lastName\": \"Patel\",\n      \"relationship\": \"SPOUSE\",\n      \"dateOfBirth\": \"1990-05-14\",\n      \"allocationPercentage\": 100,\n      \"ssnLast4\": \"4821\"\n    }\n  ]\n}",
+                          "options": {
+                            "raw": {
+                              "headerFamily": "json",
+                              "language": "json"
+                            }
+                          }
+                        },
+                        "url": {
+                          "raw": "{{baseUrl}}/participants/:participantId/beneficiaries",
+                          "host": [
+                            "{{baseUrl}}"
+                          ],
+                          "path": [
+                            "participants",
+                            ":participantId",
+                            "beneficiaries"
+                          ],
+                          "variable": [
+                            {
+                              "key": "participantId",
+                              "value": "PT-10045892",
+                              "description": "Unique identifier for the retirement plan participant"
+                            }
+                          ]
+                        }
+                      },
+                      "status": "OK",
+                      "code": 200,
+                      "_postman_previewlanguage": "json",
+                      "header": [
+                        {
+                          "key": "Content-Type",
+                          "value": "application/json"
+                        }
+                      ],
+                      "cookie": [],
+                      "body": "{\n  \"participantId\": \"PT-10045892\",\n  \"lastUpdatedAt\": \"2026-12-24T14:25:00Z\",\n  \"beneficiaries\": [\n    {\n      \"type\": \"CONTINGENT\",\n      \"firstName\": \"Anita\",\n      \"lastName\": \"Patel\",\n      \"relationship\": \"PARENT\",\n      \"dateOfBirth\": \"1990-05-14\",\n      \"allocationPercentage\": 100,\n      \"beneficiaryId\": \"550e8400-e29b-41d4-a716-446655440000\",\n      \"ssnLast4\": \"4821\"\n    },\n    {\n      \"type\": \"PRIMARY\",\n      \"firstName\": \"Anita\",\n      \"lastName\": \"Patel\",\n      \"relationship\": \"OTHER\",\n      \"dateOfBirth\": \"1990-05-14\",\n      \"allocationPercentage\": 100,\n      \"beneficiaryId\": \"550e8400-e29b-41d4-a716-446655440000\",\n      \"ssnLast4\": \"4821\"\n    }\n  ]\n}"
+                    },
+                    {
+                      "name": "Validation error (e.g., allocation sum != 100, missing spousal consent, invalid field format)",
+                      "originalRequest": {
+                        "method": "PUT",
+                        "header": [
+                          {
+                            "description": "Optional UUID passed for end-to-end request tracing and audit logs",
+                            "key": "X-Correlation-Id",
+                            "value": "9f8e7d6c-5b4a-3210-9876-543210fedcba"
+                          },
+                          {
+                            "key": "Content-Type",
+                            "value": "application/json"
+                          },
+                          {
+                            "key": "Accept",
+                            "value": "application/json"
+                          },
+                          {
+                            "description": "Added as a part of security scheme: bearer",
+                            "key": "Authorization",
+                            "value": "Bearer <token>"
+                          }
+                        ],
+                        "body": {
+                          "mode": "raw",
+                          "raw": "{\n  \"spousalConsentSigned\": false,\n  \"beneficiaries\": [\n    {\n      \"type\": \"PRIMARY\",\n      \"firstName\": \"Anita\",\n      \"lastName\": \"Patel\",\n      \"relationship\": \"SPOUSE\",\n      \"dateOfBirth\": \"1990-05-14\",\n      \"allocationPercentage\": 100,\n      \"ssnLast4\": \"4821\"\n    }\n  ]\n}",
+                          "options": {
+                            "raw": {
+                              "headerFamily": "json",
+                              "language": "json"
+                            }
+                          }
+                        },
+                        "url": {
+                          "raw": "{{baseUrl}}/participants/:participantId/beneficiaries",
+                          "host": [
+                            "{{baseUrl}}"
+                          ],
+                          "path": [
+                            "participants",
+                            ":participantId",
+                            "beneficiaries"
+                          ],
+                          "variable": [
+                            {
+                              "key": "participantId",
+                              "value": "PT-10045892",
+                              "description": "Unique identifier for the retirement plan participant"
+                            }
+                          ]
+                        }
+                      },
+                      "status": "Bad Request",
+                      "code": 400,
+                      "_postman_previewlanguage": "json",
+                      "header": [
+                        {
+                          "key": "Content-Type",
+                          "value": "application/json"
+                        }
+                      ],
+                      "cookie": [],
+                      "body": "{\n  \"errorCode\": \"INVALID_ALLOCATION_SUM\",\n  \"message\": \"Primary beneficiary allocations must total exactly 100%.\",\n  \"correlationId\": \"9f8e7d6c-5b4a-3210-9876-543210fedcba\",\n  \"timestamp\": \"2026-12-24T14:30:00Z\",\n  \"details\": [\n    {\n      \"field\": \"beneficiaries\",\n      \"issue\": \"PRIMARY tier sum is 90; expected 100.\"\n    }\n  ]\n}"
+                    },
+                    {
+                      "name": "Missing, expired, or invalid JWT access token",
+                      "originalRequest": {
+                        "method": "PUT",
+                        "header": [
+                          {
+                            "description": "Optional UUID passed for end-to-end request tracing and audit logs",
+                            "key": "X-Correlation-Id",
+                            "value": "9f8e7d6c-5b4a-3210-9876-543210fedcba"
+                          },
+                          {
+                            "key": "Content-Type",
+                            "value": "application/json"
+                          },
+                          {
+                            "key": "Accept",
+                            "value": "application/json"
+                          },
+                          {
+                            "description": "Added as a part of security scheme: bearer",
+                            "key": "Authorization",
+                            "value": "Bearer <token>"
+                          }
+                        ],
+                        "body": {
+                          "mode": "raw",
+                          "raw": "{\n  \"spousalConsentSigned\": false,\n  \"beneficiaries\": [\n    {\n      \"type\": \"PRIMARY\",\n      \"firstName\": \"Anita\",\n      \"lastName\": \"Patel\",\n      \"relationship\": \"SPOUSE\",\n      \"dateOfBirth\": \"1990-05-14\",\n      \"allocationPercentage\": 100,\n      \"ssnLast4\": \"4821\"\n    }\n  ]\n}",
+                          "options": {
+                            "raw": {
+                              "headerFamily": "json",
+                              "language": "json"
+                            }
+                          }
+                        },
+                        "url": {
+                          "raw": "{{baseUrl}}/participants/:participantId/beneficiaries",
+                          "host": [
+                            "{{baseUrl}}"
+                          ],
+                          "path": [
+                            "participants",
+                            ":participantId",
+                            "beneficiaries"
+                          ],
+                          "variable": [
+                            {
+                              "key": "participantId",
+                              "value": "PT-10045892",
+                              "description": "Unique identifier for the retirement plan participant"
+                            }
+                          ]
+                        }
+                      },
+                      "status": "Unauthorized",
+                      "code": 401,
+                      "_postman_previewlanguage": "json",
+                      "header": [
+                        {
+                          "key": "Content-Type",
+                          "value": "application/json"
+                        }
+                      ],
+                      "cookie": [],
+                      "body": "{\n  \"errorCode\": \"UNAUTHORIZED\",\n  \"message\": \"Authentication token is missing or expired.\",\n  \"correlationId\": \"9f8e7d6c-5b4a-3210-9876-543210fedcba\",\n  \"timestamp\": \"2026-12-24T14:30:00Z\"\n}"
+                    },
+                    {
+                      "name": "Authenticated user is not authorized to access this participant's record",
+                      "originalRequest": {
+                        "method": "PUT",
+                        "header": [
+                          {
+                            "description": "Optional UUID passed for end-to-end request tracing and audit logs",
+                            "key": "X-Correlation-Id",
+                            "value": "9f8e7d6c-5b4a-3210-9876-543210fedcba"
+                          },
+                          {
+                            "key": "Content-Type",
+                            "value": "application/json"
+                          },
+                          {
+                            "key": "Accept",
+                            "value": "application/json"
+                          },
+                          {
+                            "description": "Added as a part of security scheme: bearer",
+                            "key": "Authorization",
+                            "value": "Bearer <token>"
+                          }
+                        ],
+                        "body": {
+                          "mode": "raw",
+                          "raw": "{\n  \"spousalConsentSigned\": false,\n  \"beneficiaries\": [\n    {\n      \"type\": \"PRIMARY\",\n      \"firstName\": \"Anita\",\n      \"lastName\": \"Patel\",\n      \"relationship\": \"SPOUSE\",\n      \"dateOfBirth\": \"1990-05-14\",\n      \"allocationPercentage\": 100,\n      \"ssnLast4\": \"4821\"\n    }\n  ]\n}",
+                          "options": {
+                            "raw": {
+                              "headerFamily": "json",
+                              "language": "json"
+                            }
+                          }
+                        },
+                        "url": {
+                          "raw": "{{baseUrl}}/participants/:participantId/beneficiaries",
+                          "host": [
+                            "{{baseUrl}}"
+                          ],
+                          "path": [
+                            "participants",
+                            ":participantId",
+                            "beneficiaries"
+                          ],
+                          "variable": [
+                            {
+                              "key": "participantId",
+                              "value": "PT-10045892",
+                              "description": "Unique identifier for the retirement plan participant"
+                            }
+                          ]
+                        }
+                      },
+                      "status": "Forbidden",
+                      "code": 403,
+                      "_postman_previewlanguage": "json",
+                      "header": [
+                        {
+                          "key": "Content-Type",
+                          "value": "application/json"
+                        }
+                      ],
+                      "cookie": [],
+                      "body": "{\n  \"errorCode\": \"FORBIDDEN\",\n  \"message\": \"You do not have permission to view or modify this participant account.\",\n  \"correlationId\": \"9f8e7d6c-5b4a-3210-9876-543210fedcba\",\n  \"timestamp\": \"2026-12-24T14:30:00Z\"\n}"
+                    },
+                    {
+                      "name": "Participant ID not found",
+                      "originalRequest": {
+                        "method": "PUT",
+                        "header": [
+                          {
+                            "description": "Optional UUID passed for end-to-end request tracing and audit logs",
+                            "key": "X-Correlation-Id",
+                            "value": "9f8e7d6c-5b4a-3210-9876-543210fedcba"
+                          },
+                          {
+                            "key": "Content-Type",
+                            "value": "application/json"
+                          },
+                          {
+                            "key": "Accept",
+                            "value": "application/json"
+                          },
+                          {
+                            "description": "Added as a part of security scheme: bearer",
+                            "key": "Authorization",
+                            "value": "Bearer <token>"
+                          }
+                        ],
+                        "body": {
+                          "mode": "raw",
+                          "raw": "{\n  \"spousalConsentSigned\": false,\n  \"beneficiaries\": [\n    {\n      \"type\": \"PRIMARY\",\n      \"firstName\": \"Anita\",\n      \"lastName\": \"Patel\",\n      \"relationship\": \"SPOUSE\",\n      \"dateOfBirth\": \"1990-05-14\",\n      \"allocationPercentage\": 100,\n      \"ssnLast4\": \"4821\"\n    }\n  ]\n}",
+                          "options": {
+                            "raw": {
+                              "headerFamily": "json",
+                              "language": "json"
+                            }
+                          }
+                        },
+                        "url": {
+                          "raw": "{{baseUrl}}/participants/:participantId/beneficiaries",
+                          "host": [
+                            "{{baseUrl}}"
+                          ],
+                          "path": [
+                            "participants",
+                            ":participantId",
+                            "beneficiaries"
+                          ],
+                          "variable": [
+                            {
+                              "key": "participantId",
+                              "value": "PT-10045892",
+                              "description": "Unique identifier for the retirement plan participant"
+                            }
+                          ]
+                        }
+                      },
+                      "status": "Not Found",
+                      "code": 404,
+                      "_postman_previewlanguage": "json",
+                      "header": [
+                        {
+                          "key": "Content-Type",
+                          "value": "application/json"
+                        }
+                      ],
+                      "cookie": [],
+                      "body": "{\n  \"errorCode\": \"PARTICIPANT_NOT_FOUND\",\n  \"message\": \"No active participant found with the provided ID.\",\n  \"correlationId\": \"9f8e7d6c-5b4a-3210-9876-543210fedcba\",\n  \"timestamp\": \"2026-12-24T14:30:00Z\"\n}"
+                    },
+                    {
+                      "name": "Unexpected server error",
+                      "originalRequest": {
+                        "method": "PUT",
+                        "header": [
+                          {
+                            "description": "Optional UUID passed for end-to-end request tracing and audit logs",
+                            "key": "X-Correlation-Id",
+                            "value": "9f8e7d6c-5b4a-3210-9876-543210fedcba"
+                          },
+                          {
+                            "key": "Content-Type",
+                            "value": "application/json"
+                          },
+                          {
+                            "key": "Accept",
+                            "value": "application/json"
+                          },
+                          {
+                            "description": "Added as a part of security scheme: bearer",
+                            "key": "Authorization",
+                            "value": "Bearer <token>"
+                          }
+                        ],
+                        "body": {
+                          "mode": "raw",
+                          "raw": "{\n  \"spousalConsentSigned\": false,\n  \"beneficiaries\": [\n    {\n      \"type\": \"PRIMARY\",\n      \"firstName\": \"Anita\",\n      \"lastName\": \"Patel\",\n      \"relationship\": \"SPOUSE\",\n      \"dateOfBirth\": \"1990-05-14\",\n      \"allocationPercentage\": 100,\n      \"ssnLast4\": \"4821\"\n    }\n  ]\n}",
+                          "options": {
+                            "raw": {
+                              "headerFamily": "json",
+                              "language": "json"
+                            }
+                          }
+                        },
+                        "url": {
+                          "raw": "{{baseUrl}}/participants/:participantId/beneficiaries",
+                          "host": [
+                            "{{baseUrl}}"
+                          ],
+                          "path": [
+                            "participants",
+                            ":participantId",
+                            "beneficiaries"
+                          ],
+                          "variable": [
+                            {
+                              "key": "participantId",
+                              "value": "PT-10045892",
+                              "description": "Unique identifier for the retirement plan participant"
+                            }
+                          ]
+                        }
+                      },
+                      "status": "Internal Server Error",
+                      "code": 500,
+                      "_postman_previewlanguage": "json",
+                      "header": [
+                        {
+                          "key": "Content-Type",
+                          "value": "application/json"
+                        }
+                      ],
+                      "cookie": [],
+                      "body": "{\n  \"errorCode\": \"INTERNAL_ERROR\",\n  \"message\": \"An unexpected error occurred. Please try again later.\",\n  \"correlationId\": \"9f8e7d6c-5b4a-3210-9876-543210fedcba\",\n  \"timestamp\": \"2026-12-24T14:30:00Z\"\n}"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "auth": {
+    "type": "bearer",
+    "bearer": [
+      {
+        "key": "token",
+        "value": "{{bearerToken}}",
+        "type": "string"
+      }
+    ]
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "https://api.retirementportal.example.com/v1"
+    },
+    {
+      "key": "baseUrl1",
+      "value": "https://api-uat.retirementportal.example.com/v1"
+    }
+  ]
+}
